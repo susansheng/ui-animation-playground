@@ -1,0 +1,220 @@
+/* 通用卡片样式 */
+div[class*="-card"] {
+  background: linear-gradient(135deg, #1e2538 0%, #1a1f35 100%);
+  border-radius: 12px;
+  padding: 24px;
+  min-height: 150px;
+  box-shadow: 0 4px 6px rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+div[class*="-card"] h4 {
+  margin: 0 0 12px 0;
+  color: #c4b5fd;
+  font-size: 18px;
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
+div[class*="-card"] p {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* 翻转卡片 */
+.flip-card {
+  background: transparent;
+  perspective: 1000px;
+  padding: 0;
+  box-shadow: none;
+  border: none;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background: linear-gradient(135deg, #1e2538 0%, #1a1f35 100%);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.flip-card-back {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  color: #ffffff;
+  transform: rotateY(180deg);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+}
+
+.flip-card-back h4 {
+  color: #ffffff;
+  text-shadow: none;
+}
+
+.flip-card-back p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 悬浮上升 */
+.hover-lift-card {
+  transition: all 0.3s ease;
+}
+
+.hover-lift-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(139, 92, 246, 0.3);
+  border-color: rgba(139, 92, 246, 0.5);
+}
+
+/* 发光边框 */
+.glow-card {
+  border: 2px solid rgba(139, 92, 246, 0.3);
+  transition: all 0.3s ease;
+}
+
+.glow-card:hover {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.5),
+              0 4px 6px rgba(139, 92, 246, 0.2);
+}
+
+/* 3D 倾斜 */
+.tilt-card {
+  transition: transform 0.3s ease;
+}
+
+.tilt-card:hover {
+  transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) scale(1.05);
+  box-shadow: 0 12px 24px rgba(139, 92, 246, 0.3);
+}
+
+/* 展开效果 */
+.expand-card {
+  max-height: 150px;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+  cursor: pointer;
+}
+
+.expand-card:hover {
+  max-height: 300px;
+}
+
+.expand-card::after {
+  content: '点击展开查看更多内容...';
+  display: block;
+  margin-top: 12px;
+  color: #999;
+  font-size: 12px;
+}
+
+/* 滑动显示 */
+.slide-card {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+.slide-card-content,
+.slide-card-overlay {
+  padding: 24px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slide-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  color: #ffffff;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+  box-shadow: 0 -4px 16px rgba(139, 92, 246, 0.4);
+}
+
+.slide-card:hover .slide-card-overlay {
+  transform: translateY(0);
+}
+
+.slide-card-overlay p {
+  color: #ffffff;
+}
+
+/* 光泽闪过 */
+.shimmer-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.4),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* 边框动画 */
+.border-card {
+  position: relative;
+  background: linear-gradient(135deg, #1e2538 0%, #1a1f35 100%);
+  border: none;
+}
+
+.border-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #6366f1, #8b5cf6, #a78bfa, #8b5cf6);
+  background-size: 400%;
+  border-radius: 12px;
+  z-index: -1;
+  animation: borderRotate 3s linear infinite;
+}
+
+@keyframes borderRotate {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 400% 50%; }
+}
